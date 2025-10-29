@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ocean Waves Festival</title>
+  <style>
+    :root{
+      --deep-blue:#003049;
+      --soft-blue:#669bbc;
+      --sand:#fdf0d5;
+      --sun:#fcbf49;
+      --foam:#e0f7fa;
+      --radius:18px;
+      font-family:'Poppins',sans-serif;
+    }
+
+    html,body{margin:0;height:100%}
+    body{
+      background:linear-gradient(180deg,var(--foam) 0%,var(--soft-blue) 50%,var(--deep-blue) 100%);
+      display:flex;align-items:center;justify-content:center;padding:2rem;overflow:hidden;
+    }
+
+    .stage{
+      width:100%;max-width:1100px;padding:2rem;border-radius:20px;
+      background:rgba(255,255,255,0.1);
+      backdrop-filter:blur(10px);
+      box-shadow:0 10px 40px rgba(0,0,0,0.2);
+      color:#fff;position:relative;overflow:hidden;
+    }
+
+    header{display:flex;align-items:center;gap:1rem}
+    .logo{width:84px;height:84px;border-radius:14px;background:linear-gradient(135deg,var(--sun),var(--sand));display:flex;align-items:center;justify-content:center;font-weight:700;color:#003049;font-size:20px}
+    h1{margin:0;font-size:1.7rem}
+    p.lead{margin:0;color:#d6ecfa}
+
+    .layout{display:grid;grid-template-columns:1fr 300px;gap:1.25rem;margin-top:1.2rem}
+    .card{background:rgba(255,255,255,0.15);padding:1.2rem;border-radius:12px;border:1px solid rgba(255,255,255,0.1)}
+    .btn{background:linear-gradient(90deg,var(--sun),var(--sand));padding:.6rem 1rem;border-radius:12px;color:#003049;font-weight:700;text-decoration:none;display:inline-block}
+
+    /* animated SVGs */
+    .wave{position:absolute;bottom:0;left:0;width:200%;height:160px;animation:moveWave 10s linear infinite;opacity:0.5}
+    @keyframes moveWave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    .fish{position:absolute;width:80px;height:40px;animation:swim 8s ease-in-out infinite}
+    @keyframes swim{0%{transform:translateX(-100px) translateY(0) scaleX(1)}50%{transform:translateX(100vw) translateY(-30px) scaleX(1)}51%{transform:translateX(100vw) scaleX(-1)}100%{transform:translateX(-100px) scaleX(-1)}}
+
+    .bubble{position:absolute;border-radius:50%;background:#fff;opacity:0.4;animation:bubbleUp 6s ease-in infinite}
+    @keyframes bubbleUp{0%{transform:translateY(0);opacity:.4}100%{transform:translateY(-800px);opacity:0}}
+
+    @media(max-width:900px){.layout{grid-template-columns:1fr}.fish{display:none}}
+  </style>
+</head>
+<body>
+  <div class="stage" role="main" aria-labelledby="page-title">
+    <!-- Waves -->
+    <svg class="wave" viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg"><path fill="#0077b6" d="M0,256L60,229.3C120,203,240,149,360,122.7C480,96,600,96,720,122.7C840,149,960,203,1080,224C1200,245,1320,235,1380,229.3L1440,224L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path></svg>
+
+    <!-- Fish -->
+    <svg class="fish" viewBox="0 0 64 32" xmlns="http://www.w3.org/2000/svg"><path d="M2 16C10 6 24 2 40 4C48 5 60 10 62 16C60 22 48 27 40 28C24 30 10 26 2 16Z" fill="#fcbf49" stroke="#003049" stroke-width="1.2"/><circle cx="48" cy="16" r="2" fill="#003049"/></svg>
+
+    <!-- Bubbles -->
+    <div class="bubble" style="left:20%;bottom:0;width:20px;height:20px;animation-delay:0s"></div>
+    <div class="bubble" style="left:60%;bottom:0;width:14px;height:14px;animation-delay:1s"></div>
+    <div class="bubble" style="left:80%;bottom:0;width:10px;height:10px;animation-delay:2.5s"></div>
+
+    <header>
+      <div class="logo" aria-hidden="true">OW</div>
+      <div>
+        <h1 id="page-title">Ocean Waves Festival</h1>
+        <p class="lead">Dive into creativity, color, and coastal joy — playful waves, swimming fish, and breezy tunes for all ages.</p>
+      </div>
+    </header>
+
+    <div class="layout">
+      <main class="card" aria-labelledby="main-head">
+        <h2 id="main-head" style="margin-top:0;color:#fff">Activities</h2>
+        <p style="color:#e8f7ff">Sand art, seashell crafts, beach games, and gentle surf soundscapes. Fun and relaxation for everyone by the shore.</p>
+
+        <div style="margin-top:1rem">
+          <a class="btn" href="#">Join the Tide</a>
+        </div>
+      </main>
+
+      <aside class="card">
+        <h3 style="margin-top:0;color:#fff">Quick Info</h3>
+        <p style="color:#e8f7ff;margin:0.4rem 0">Date: <strong>Next Weekend</strong></p>
+        <p style="color:#e8f7ff;margin:0.4rem 0">Time: <strong>11:00am — Sunset</strong></p>
+        <p style="color:#e8f7ff;margin:0.4rem 0">Location: <strong>Blue Horizon Beach</strong></p>
+
+        <div style="margin-top:1rem">
+          <a class="btn" href="#">Get Tickets</a>
+        </div>
+      </aside>
+    </div>
+
+    <footer style="margin-top:1rem;color:#d6ecfa">Designed with soft gradients, calm motion, and ocean life for a friendly, breezy vibe.</footer>
+  </div>
+</body>
+</html>
